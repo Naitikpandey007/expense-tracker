@@ -1,0 +1,371 @@
+/* styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-page: #0a0a0b;
+  --bg-card: #121214;
+  --bg-surface: #18181b;
+  --bg-surface-hover: #222226;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-focus: #e4e4e7;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #fafafa;
+  --accent-text: #09090b;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-text: #f87171;
+  --danger-border: rgba(239, 68, 68, 0.25);
+  --radius-lg: 14px;
+  --radius-md: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.05) 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.05) 0%, transparent 35%);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+/* Layer 1: Full-page drifting glowing geometric dots & rings */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  width: 140%;
+  height: 140%;
+  background-image:
+    radial-gradient(circle at center, transparent 4px, rgba(255, 255, 255, 0.14) 5px, transparent 6px),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 1.5px, transparent 2.5px),
+    radial-gradient(circle at center, transparent 10px, rgba(255, 255, 255, 0.08) 11px, transparent 12px),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.12) 2px, transparent 3px),
+    linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.06) 50%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, rgba(255, 255, 255, 0.06) 50%, transparent 51%);
+  background-size:
+    260px 260px,
+    170px 170px,
+    380px 380px,
+    210px 210px,
+    320px 320px,
+    320px 320px;
+  background-position:
+    0 0,
+    40px 80px,
+    120px 30px,
+    90px 140px,
+    0 0,
+    0 0;
+  animation: fullPageFloat 24s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Layer 2: Large 3D tilted rotating geometric plane moving across the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -35%;
+  width: 170%;
+  height: 170%;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 90px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 90px
+    ),
+    radial-gradient(circle at 25% 30%, transparent 60px, rgba(255, 255, 255, 0.1) 61px, transparent 62px),
+    radial-gradient(circle at 75% 70%, transparent 85px, rgba(255, 255, 255, 0.09) 86px, transparent 87px),
+    radial-gradient(circle at 70% 25%, transparent 45px, rgba(255, 255, 255, 0.11) 46px, transparent 47px),
+    radial-gradient(circle at 20% 75%, transparent 70px, rgba(255, 255, 255, 0.08) 71px, transparent 72px);
+  animation: planeOrbit3D 30s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes fullPageFloat {
+  0% {
+    background-position:
+      0 0,
+      40px 80px,
+      120px 30px,
+      90px 140px,
+      0 0,
+      0 0;
+    transform: rotateZ(0deg);
+  }
+  100% {
+    background-position:
+      260px -260px,
+      -130px -260px,
+      -260px -380px,
+      300px -210px,
+      320px -320px,
+      -320px -320px;
+    transform: rotateZ(12deg);
+  }
+}
+
+@keyframes planeOrbit3D {
+  0% {
+    transform: rotateX(45deg) rotateY(-14deg) rotateZ(0deg) scale(1);
+  }
+  50% {
+    transform: rotateX(55deg) rotateY(14deg) rotateZ(12deg) scale(1.06);
+  }
+  100% {
+    transform: rotateX(40deg) rotateY(-8deg) rotateZ(-10deg) scale(1);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: left;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+h2 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-align: left;
+  margin: 24px 0 12px;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 110px auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  background-color: var(--bg-surface-hover);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+/* Remove ugly number input arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary Add Button */
+form button {
+  padding: 10px 16px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+form button:hover {
+  opacity: 0.9;
+}
+
+form button:active {
+  transform: scale(0.97);
+}
+
+/* Expense List */
+#expense-list {
+  list-style-type: none;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Subtle custom scrollbar */
+#expense-list::-webkit-scrollbar {
+  width: 5px;
+}
+#expense-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+#expense-list li {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  animation: itemEnter 0.2s ease-out;
+}
+
+#expense-list li:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Quiet Delete Button */
+#expense-list li button {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#expense-list li button:hover {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+/* Total Footer */
+#total {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+#total h3 {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+#total-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes itemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile polish */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  form button {
+    grid-column: span 2;
+    padding: 11px;
+  }
+}
